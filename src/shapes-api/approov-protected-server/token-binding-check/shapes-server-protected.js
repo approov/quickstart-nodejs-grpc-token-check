@@ -45,6 +45,12 @@ const port = process.env.GRPC_PORT || 50051;
 // The decoded Approv secret
 const approovSecret = Buffer.from(process.env.APPROOV_BASE64_SECRET || '', 'base64');
 
+// An empty key would let anyone sign a valid token, so refuse to start without one.
+if (approovSecret.length === 0) {
+  console.error('APPROOV_BASE64_SECRET is not set. Get it with: approov secret -get base64');
+  process.exit(1);
+}
+
 /**
  * Returns one of four shape names at random
  */
